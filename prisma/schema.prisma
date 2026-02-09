@@ -1,0 +1,191 @@
+// ============================================
+// SAAS B2B MULTI-TENANT WHITE-LABEL
+// ============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// AUTENTICAÇÃO E USUÁRIOS
+// ============================================
+// Status: "ATIVO" | "INATIVO" | "SUSPENSO"
+// Role: "OWNER" | "ADMIN" | "MEMBER"
+// StatusInstancia: "DESCONECTADA" | "CONECTADA" | "AQUECIMENTO_INICIAL" | "ATIVA" | "SUSPENSA" | "BANIDA"
+
+model Usuario {
+  id           String   @id @default(cuid())
+  nome         String
+  email        String   @unique
+  senha        String
+  status       String   @default("ATIVO")
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  vinculos      Vinculo[]
+  refreshTokens RefreshToken[]
+}
+
+model Organizacao {
+  id             String   @id @default(cuid())
+  nome           String
+  dominio        String   @unique
+  logo           String?  @db.Text
+  corPrincipal   String   @default("#3B82F6")
+  corSecundaria  String   @default("#10B981")
+  status         String   @default("ATIVO")
+  criadoEm       DateTime @default(now())
+  atualizadoEm   DateTime @updatedAt
+
+  vinculos           Vinculo[]
+  leads              Lead[]
+  tags               Tag[]
+  quadrosKanban      QuadroKanban[]
+  instanciasWhatsapp InstanciaWhatsapp[]
+}
+
+model Vinculo {
+  id            String   @id @default(cuid())
+  usuarioId     String
+  organizacaoId String
+  role          String   @default("MEMBER")
+  status        String   @default("ATIVO")
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  usuario     Usuario     @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizacao Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([usuarioId, organizacaoId])
+  @@index([usuarioId])
+  @@index([organizacaoId])
+}
+
+model RefreshToken {
+  id            String   @id @default(cuid())
+  token         String   @unique
+  usuarioId     String
+  organizacaoId String
+  expiresAt     DateTime
+  criadoEm      DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@index([token])
+}
+
+// ============================================
+// CRM
+// ============================================
+
+model Lead {
+  id            String   @id @default(cuid())
+  organizacaoId String
+  nome          String
+  email         String?
+  endereco      String?
+  whatsapp      String?
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  organizacao Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tags        LeadTag[]
+
+  @@index([organizacaoId])
+  @@index([criadoEm])
+}
+
+model Tag {
+  id            String   @id @default(cuid())
+  organizacaoId String
+  nome          String
+  cor           String   @default("#6B7280")
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  organizacao   Organizacao    @relation(fields: [organizacaoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  leads         LeadTag[]
+  quadrosKanban QuadroKanban[]
+
+  @@unique([organizacaoId, nome])
+  @@index([organizacaoId])
+}
+
+model LeadTag {
+  leadId   String
+  tagId    String
+  criadoEm DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([leadId, tagId])
+  @@index([leadId])
+  @@index([tagId])
+}
+
+model QuadroKanban {
+  id            String   @id @default(cuid())
+  organizacaoId String
+  tagId         String
+  titulo        String
+  order         Int      @default(0)
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  organizacao Organizacao @relation(fields: [organizacaoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tag         Tag         @relation(fields: [tagId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([organizacaoId, tagId])
+  @@index([organizacaoId, order])
+}
+
+// ============================================
+// WHATSAPP E AUTOMAÇÕES
+// ============================================
+
+model InstanciaWhatsapp {
+  id                    String    @id @default(cuid())
+  organizacaoId         String
+  nome                  String
+  instanceKey           String    @unique
+  qrCode                String?   @db.Text
+  status                String    @default("DESCONECTADA")
+  limiteDisparosDiarios Int       @default(50)
+  intervaloMinimoMin    Int       @default(3)
+  intervaloMaximoMin    Int       @default(10)
+  horarioInicioDisparo  String    @default("08:00")
+  horarioFimDisparo     String    @default("18:00")
+  diasSemanaDisparo     String    @default("1,2,3,4,5")
+  dataConexao           DateTime?
+  dataAquecimentoFim    DateTime?
+  criadoEm              DateTime  @default(now())
+  atualizadoEm          DateTime  @updatedAt
+
+  organizacao        Organizacao         @relation(fields: [organizacaoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  historicoMensagens HistoricoMensagem[]
+
+  @@index([organizacaoId])
+  @@index([status])
+}
+
+model HistoricoMensagem {
+  id            String   @id @default(cuid())
+  instanciaId   String
+  numeroDestino String
+  mensagem      String   @db.Text
+  tipoMensagem  String   @default("text")
+  statusEnvio   String   @default("pending")
+  enviadoEm     DateTime @default(now())
+
+  instancia InstanciaWhatsapp @relation(fields: [instanciaId], references: [id], onDelete: Cascade)
+
+  @@index([instanciaId])
+  @@index([enviadoEm])
+}

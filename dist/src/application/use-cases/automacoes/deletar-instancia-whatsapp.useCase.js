@@ -1,0 +1,58 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DeletarInstanciaWhatsappUseCase = void 0;
+const common_1 = require("@nestjs/common");
+const prisma_1 = require("../../../infrastructure/prisma");
+const config_1 = require("@nestjs/config");
+let DeletarInstanciaWhatsappUseCase = class DeletarInstanciaWhatsappUseCase {
+    prisma;
+    configService;
+    constructor(prisma, configService) {
+        this.prisma = prisma;
+        this.configService = configService;
+    }
+    async execute(organizacaoId, instanciaId) {
+        const instancia = await this.prisma.instanciaWhatsapp.findUnique({
+            where: { id: instanciaId },
+        });
+        if (!instancia) {
+            throw new common_1.NotFoundException('Instância não encontrada');
+        }
+        if (instancia.organizacaoId !== organizacaoId) {
+            throw new common_1.ForbiddenException('Instância não pertence a esta organização');
+        }
+        try {
+            const evolutionUrl = this.configService.get('EVOLUTION_API_URL');
+            const evolutionKey = this.configService.get('EVOLUTION_API_KEY');
+            await fetch(`${evolutionUrl}/instance/delete/${instancia.instanceKey}`, {
+                method: 'DELETE',
+                headers: {
+                    apikey: evolutionKey || '',
+                },
+            });
+        }
+        catch (error) {
+            console.error('Erro ao deletar instância na Evolution API:', error);
+        }
+        await this.prisma.instanciaWhatsapp.delete({
+            where: { id: instanciaId },
+        });
+        return { message: 'Instância deletada com sucesso' };
+    }
+};
+exports.DeletarInstanciaWhatsappUseCase = DeletarInstanciaWhatsappUseCase;
+exports.DeletarInstanciaWhatsappUseCase = DeletarInstanciaWhatsappUseCase = __decorate([
+    (0, common_1.Injectable)(),
+    __metadata("design:paramtypes", [prisma_1.PrismaService,
+        config_1.ConfigService])
+], DeletarInstanciaWhatsappUseCase);
+//# sourceMappingURL=deletar-instancia-whatsapp.useCase.js.map

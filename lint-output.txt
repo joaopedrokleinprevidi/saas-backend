@@ -1,0 +1,76 @@
+
+> backend@0.0.1 lint
+> eslint "{src,apps,libs,test}/**/*.ts" --fix
+
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\automacoes\criar-instancia-whatsapp.useCase.ts
+  36:15  error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  37:9   error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  37:23  error  Unsafe member access .qrcode on an `any` value  @typescript-eslint/no-unsafe-member-access
+  37:46  error  Unsafe member access .qrcode on an `any` value  @typescript-eslint/no-unsafe-member-access
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\automacoes\iniciar-campanha-disparo.useCase.ts
+  4:3  error  'ForbiddenException' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\automacoes\listar-historico-mensagens.useCase.ts
+  17:13  error  Unsafe member access .instanciaId on an `any` value  @typescript-eslint/no-unsafe-member-access
+  31:13  error  Unsafe member access .instanciaId on an `any` value  @typescript-eslint/no-unsafe-member-access
+  36:9   error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  46:45  error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\automacoes\processar-webhook-evolution.useCase.ts
+   9:11  error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  15:16  error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  23:19  error  Unsafe member access .state on an `any` value   @typescript-eslint/no-unsafe-member-access
+  37:26  error  Unsafe member access .state on an `any` value   @typescript-eslint/no-unsafe-member-access
+  46:19  error  Unsafe member access .qrcode on an `any` value  @typescript-eslint/no-unsafe-member-access
+  49:21  error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  49:34  error  Unsafe member access .qrcode on an `any` value  @typescript-eslint/no-unsafe-member-access
+  59:30  error  Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\crm\extrair-leads-google-maps.useCase.ts
+  44:7  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\application\use-cases\crm\listar-leads.useCase.ts
+  26:13  error  Unsafe member access .criadoEm on an `any` value  @typescript-eslint/no-unsafe-member-access
+  27:29  error  Unsafe member access .criadoEm on an `any` value  @typescript-eslint/no-unsafe-member-access
+  28:26  error  Unsafe member access .criadoEm on an `any` value  @typescript-eslint/no-unsafe-member-access
+  32:13  error  Unsafe member access .tags on an `any` value      @typescript-eslint/no-unsafe-member-access
+  41:9   error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  49:32  error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\auth\auth.guard.ts
+  28:11  error  Unsafe assignment of an `any` value                    @typescript-eslint/no-unsafe-assignment
+  38:15  error  Unsafe member access .user on an `any` value           @typescript-eslint/no-unsafe-member-access
+  39:15  error  Unsafe member access .organizacaoId on an `any` value  @typescript-eslint/no-unsafe-member-access
+  48:11  error  Unsafe assignment of an `any` value                    @typescript-eslint/no-unsafe-assignment
+  48:27  error  Unsafe call of an `any` typed value                    @typescript-eslint/no-unsafe-call
+  48:35  error  Unsafe member access .headers on an `any` value        @typescript-eslint/no-unsafe-member-access
+  49:5   error  Unsafe return of a value of type `any`                 @typescript-eslint/no-unsafe-return
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\auth\role.guard.ts
+  24:11  error    Unsafe assignment of an `any` value                                     @typescript-eslint/no-unsafe-assignment
+  26:24  error    Unsafe member access .role on an `any` value                            @typescript-eslint/no-unsafe-member-access
+  31:49  warning  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  31:54  error    Unsafe member access .role on an `any` value                            @typescript-eslint/no-unsafe-member-access
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\auth\token.service.ts
+  33:3  error  Async method 'generateRefreshToken' has no 'await' expression  @typescript-eslint/require-await
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\http\controllers\auth.controller.ts
+  18:10  error  'JwtPayload' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\http\decorators\organizacao-id.decorator.ts
+  5:11  error  Unsafe assignment of an `any` value                    @typescript-eslint/no-unsafe-assignment
+  6:5   error  Unsafe return of a value of type `any`                 @typescript-eslint/no-unsafe-return
+  6:20  error  Unsafe member access .organizacaoId on an `any` value  @typescript-eslint/no-unsafe-member-access
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\infrastructure\http\decorators\usuario-atual.decorator.ts
+  6:11  error  Unsafe assignment of an `any` value           @typescript-eslint/no-unsafe-assignment
+  7:26  error  Unsafe member access .user on an `any` value  @typescript-eslint/no-unsafe-member-access
+
+C:\Users\klein\Codes-Work\jkenterprises\saastst\backend\src\main.ts
+  52:1  warning  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+✖ 43 problems (41 errors, 2 warnings)
+
